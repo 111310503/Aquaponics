@@ -1,0 +1,20 @@
+# Python 虛擬環境
+.venv/
+venv/
+
+# Python 快取檔案
+__pycache__/
+*.pyc
+*.pyo
+
+# 機密資訊
+.env
+.env.*
+!.env.example
+
+# 測試快取
+.pytest_cache/
+
+# 作業系統產生的檔案
+.DS_Store
+Thumbs.db
