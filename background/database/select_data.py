@@ -2,7 +2,7 @@
 import sqlite3
 from pathlib import Path
 
-db_path = Path(__file__).resolve().parent / "aquaponics.db"
+db_path = Path(__file__).resolve().parent / "smarthydroponics.db"
 
 conn = sqlite3.connect(db_path)
 cursor = conn.cursor()
