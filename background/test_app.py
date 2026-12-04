@@ -10,13 +10,26 @@ class TestAPI(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
-    # TC001：正常查詢
+    
+    # TC001：模擬正常資料查詢
     def test_normal_data(self):
-        response = self.client.get('/api/data')
 
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("temperature", response.get_json())
-        self.assertIn("humidity", response.get_json())
+        mock_data = {
+            "id": 1,
+            "temperature": 25.5,
+            "humidity": 72.3,
+            "created_at": "2026-12-04 12:00:00"
+        }
+
+        with patch(
+            'app.get_latest_data',
+            return_value=mock_data
+        ):
+            response = self.client.get('/api/data')
+
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.get_json(), mock_data)
+
 
     # TC002：模擬沒有資料
     def test_no_data(self):

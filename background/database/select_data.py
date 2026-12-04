@@ -22,4 +22,3 @@ for row in rows:
 print(f"總資料筆數：{len(rows)}")
 
 conn.close()
-
