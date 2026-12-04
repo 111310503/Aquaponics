@@ -18,3 +18,10 @@ __pycache__/
 # 作業系統產生的檔案
 .DS_Store
 Thumbs.db
+
+
+# SQLite database files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
